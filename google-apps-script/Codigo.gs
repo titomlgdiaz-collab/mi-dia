@@ -99,8 +99,16 @@ function instalar(){
 function verEnlace(){
   const url = ScriptApp.getService().getUrl();
   if (!url) { Logger.log('Todavía no has publicado el script. Ve a Implementar > Nueva implementación.'); return; }
+  const token = P.getProperty('TOKEN');
+  /* Desde el editor, Google a veces devuelve el enlace de pruebas (/dev), que solo funciona para quien edita el script */
+  if (/\/dev$/.test(url)){
+    Logger.log('OJO: este enlace termina en /dev y no sirve para la app.');
+    Logger.log('Ve a Implementar > Gestionar implementaciones, copia la URL de la aplicación web (termina en /exec) y añádele al final:');
+    Logger.log('?token=' + token);
+    return;
+  }
   Logger.log('Pega este enlace en la app (Ajustes > Zona del equipo > Enlace del calendario):');
-  Logger.log(url + '?token=' + P.getProperty('TOKEN'));
+  Logger.log(url + '?token=' + token);
 }
 
 /* Te dice cuántos correos puede mandar todavía hoy esta cuenta */
